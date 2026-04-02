@@ -1,0 +1,101 @@
+import { createBrowserRouter } from "react-router";
+import { Layout } from "./components/Layout";
+import { Dashboard } from "./pages/Dashboard";
+import { JobFeed } from "./pages/JobFeed";
+import { JobDetail } from "./pages/JobDetail";
+import { DistributionPreferences } from "./pages/DistributionPreferences";
+import { SubmissionDashboard } from "./pages/SubmissionDashboard";
+import { SubmissionDetail } from "./pages/SubmissionDetail";
+import { CreateSubmission } from "./pages/CreateSubmission";
+import { SubmissionRulesReference } from "./pages/SubmissionRulesReference";
+import { CandidateDatabase } from "./pages/CandidateDatabase";
+import { ProfessionalProfile } from "./pages/ProfessionalProfile";
+import { AddEditProfessional } from "./pages/AddEditProfessional";
+import { AssignmentsList } from "./pages/AssignmentsList";
+import { AssignmentDetail } from "./pages/AssignmentDetail";
+import { Timekeeping } from "./pages/Timekeeping";
+import { TimecardReview } from "./pages/TimecardReview";
+import { TimecardStatus } from "./pages/TimecardStatus";
+import { InvoiceDashboard } from "./pages/InvoiceDashboard";
+import { InvoiceDetail } from "./pages/InvoiceDetail";
+import { InvoiceDispute } from "./pages/InvoiceDispute";
+import { PayoutApprovalQueue } from "./pages/PayoutApprovalQueue";
+import { PaymentHistory } from "./pages/PaymentHistory";
+import { PerformanceScorecard } from "./pages/PerformanceScorecard";
+import { SLATracking } from "./pages/SLATracking";
+import { DistributionTier } from "./pages/DistributionTier";
+import { DocumentLibrary } from "./pages/DocumentLibrary";
+import { ComplianceExchangeStatus } from "./pages/ComplianceExchangeStatus";
+import { MessageInbox } from "./pages/MessageInbox";
+import { MessageThread } from "./pages/MessageThread";
+import { Reporting } from "./pages/Reporting";
+import { ActivityReports } from "./pages/ActivityReports";
+import { DataExport } from "./pages/DataExport";
+import { FinancialSummaries } from "./pages/FinancialSummaries";
+import { Settings } from "./pages/Settings";
+import { VendorProfile } from "./pages/VendorProfile";
+import { CoverageSettings } from "./pages/CoverageSettings";
+import { RateCards } from "./pages/RateCards";
+import { NotificationPreferences } from "./pages/NotificationPreferences";
+import { VendorUserList } from "./pages/VendorUserList";
+import { AddEditVendorUser } from "./pages/AddEditVendorUser";
+import { VendorRoleManagement } from "./pages/VendorRoleManagement";
+import { CreateSubmissionStep2Capture } from "./pages/CreateSubmissionStep2Capture";
+import { CreateSubmissionStep3Capture } from "./pages/CreateSubmissionStep3Capture";
+import { NotFound } from "./pages/NotFound";
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: Layout,
+    children: [
+      { index: true, Component: Dashboard },
+      { path: "dashboard", Component: Dashboard },
+      { path: "jobs", Component: JobFeed },
+      { path: "jobs/preferences", Component: DistributionPreferences },
+      { path: "jobs/:id", Component: JobDetail },
+      { path: "submissions", Component: SubmissionDashboard },
+      { path: "submissions/create", Component: CreateSubmission },
+      { path: "capture/submissions/create-step-2", Component: CreateSubmissionStep2Capture },
+      { path: "capture/submissions/create-step-3", Component: CreateSubmissionStep3Capture },
+      { path: "submissions/:id", Component: SubmissionDetail },
+      { path: "submissions/rules", Component: SubmissionRulesReference },
+      { path: "professionals", Component: CandidateDatabase },
+      { path: "professionals/new", Component: AddEditProfessional },
+      { path: "professionals/:id", Component: ProfessionalProfile },
+      { path: "professionals/:id/edit", Component: AddEditProfessional },
+      { path: "assignments", Component: AssignmentsList },
+      { path: "assignments/:id", Component: AssignmentDetail },
+      { path: "timekeeping", Component: Timekeeping },
+      { path: "timekeeping/status", Component: TimecardStatus },
+      { path: "timekeeping/:id", Component: TimecardReview },
+      { path: "invoicing", Component: InvoiceDashboard },
+      { path: "invoicing/payout", Component: PayoutApprovalQueue },
+      { path: "invoicing/payments", Component: PaymentHistory },
+      { path: "invoicing/:id/dispute", Component: InvoiceDispute },
+      { path: "invoicing/disputes/:id", Component: InvoiceDispute },
+      { path: "invoicing/:id", Component: InvoiceDetail },
+      { path: "performance", Component: PerformanceScorecard },
+      { path: "performance/sla", Component: SLATracking },
+      { path: "performance/tier", Component: DistributionTier },
+      { path: "documents", Component: DocumentLibrary },
+      { path: "documents/exchange", Component: ComplianceExchangeStatus },
+      { path: "messaging", Component: MessageInbox },
+      { path: "messaging/:id", Component: MessageThread },
+      { path: "reporting", Component: Reporting },
+      { path: "reporting/activity", Component: ActivityReports },
+      { path: "reporting/export", Component: DataExport },
+      { path: "reporting/financial", Component: FinancialSummaries },
+      { path: "settings", Component: Settings },
+      { path: "settings/profile", Component: VendorProfile },
+      { path: "settings/coverage", Component: CoverageSettings },
+      { path: "settings/rates", Component: RateCards },
+      { path: "settings/notifications", Component: NotificationPreferences },
+      { path: "admin/users", Component: VendorUserList },
+      { path: "admin/users/new", Component: AddEditVendorUser },
+      { path: "admin/users/:id/edit", Component: AddEditVendorUser },
+      { path: "admin/roles", Component: VendorRoleManagement },
+      { path: "*", Component: NotFound },
+    ],
+  },
+]);
